@@ -1,0 +1,367 @@
+/* ==========================================================
+   はやし鍼灸接骨院 ホームページ 共通デザイン
+   白ベース・和モダン・明朝体見出し・スマホ最優先
+   ========================================================== */
+
+:root {
+  --color-bg: #fbfaf7;
+  --color-bg-soft: #f4f2ec;
+  --color-text: #2f2f2f;
+  --color-text-soft: #5a5a5a;
+  --color-accent: #4a5d4e;   /* 落ち着いた深緑（和モダン） */
+  --color-accent-soft: #eef1ec;
+  --color-line: #06c755;     /* LINE公式カラー */
+  --color-border: #e3e0d8;
+  --max-width: 960px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
+  line-height: 1.9;
+  font-size: 16px;
+  padding-bottom: 64px; /* スマホ下部固定バーの分の余白 */
+}
+
+h1, h2, h3 {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  color: var(--color-text);
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- ヘッダー ---------- */
+.site-header {
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding: 16px 0;
+}
+
+.site-header .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.site-title {
+  font-family: "Noto Serif JP", serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.header-tel {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* ---------- 案内メニュー（ナビゲーション） ---------- */
+.nav-toggle {
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-size: 1.3rem;
+  line-height: 1;
+  padding: 6px 12px;
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+  margin-top: 12px;
+}
+
+.nav-list.open {
+  display: flex;
+}
+
+.nav-list li a {
+  display: block;
+  padding: 12px 4px;
+  text-decoration: none;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 640px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .nav-list {
+    display: flex !important;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: auto;
+    border-top: none;
+    margin-top: 0;
+    gap: 4px 18px;
+  }
+
+  .nav-list li a {
+    padding: 4px 0;
+    border-bottom: none;
+    font-size: 0.88rem;
+  }
+}
+
+/* ---------- ヒーロー ---------- */
+.hero {
+  padding: 40px 0 32px;
+  text-align: center;
+}
+
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--color-bg-soft);
+  border: 1px dashed var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-soft);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: 1.7rem;
+  margin: 0 0 12px;
+}
+
+.hero p.catch {
+  color: var(--color-text-soft);
+  font-size: 1rem;
+  margin: 0 0 24px;
+}
+
+/* ---------- ボタン共通 ---------- */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.btn {
+  display: block;
+  padding: 14px 20px;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.btn-line {
+  background: var(--color-line);
+  color: #fff;
+}
+
+.btn-tel {
+  background: #fff;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ---------- セクション共通 ---------- */
+section {
+  padding: 40px 0;
+}
+
+section.alt {
+  background: var(--color-bg-soft);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 1.4rem;
+  margin: 0 0 32px;
+}
+
+/* ---------- 特徴カード ---------- */
+.feature-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.feature-card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.feature-card h3 {
+  font-size: 1.05rem;
+  margin: 0 0 10px;
+}
+
+.feature-card p {
+  color: var(--color-text-soft);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+/* ---------- お悩みカード ---------- */
+.concern-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.concern-card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 18px 12px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text);
+  font-size: 0.9rem;
+}
+
+/* ---------- 選ばれる理由 ---------- */
+.reason-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.reason-list li {
+  background: #fff;
+  border-left: 4px solid var(--color-accent);
+  padding: 16px 18px;
+  font-size: 0.95rem;
+}
+
+/* ---------- アクセス ---------- */
+.access-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.access-table th,
+.access-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+.access-table th {
+  width: 6.5em;
+  color: var(--color-text-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.note {
+  font-size: 0.78rem;
+  color: var(--color-text-soft);
+  margin-top: 6px;
+}
+
+/* ---------- フッター ---------- */
+.site-footer {
+  padding: 32px 0;
+  text-align: center;
+  color: var(--color-text-soft);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ---------- スマホ下部固定バー ---------- */
+.mobile-fixed-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  z-index: 100;
+  border-top: 1px solid var(--color-border);
+}
+
+.mobile-fixed-bar a {
+  flex: 1;
+  text-align: center;
+  padding: 14px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mobile-fixed-bar .bar-tel {
+  background: #fff;
+  color: var(--color-accent);
+}
+
+.mobile-fixed-bar .bar-line {
+  background: var(--color-line);
+  color: #fff;
+}
+
+/* ---------- 画面幅が広い場合の調整 ---------- */
+@media (min-width: 640px) {
+  body {
+    padding-bottom: 0;
+  }
+
+  .mobile-fixed-bar {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .feature-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .concern-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
